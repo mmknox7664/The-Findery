@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Findery — Things Worth Owning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #FAF7F2;
+    --ink: #1B2430;
+    --sage: #7C8B7F;
+    --brass: #B08D57;
+    --rust: #C1666B;
+    --line: #E4DED2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.5;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* Masthead */
+  header.masthead {
+    border-bottom: 1px solid var(--line);
+    padding: 28px 6vw 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .wordmark {
+    font-family: 'Fraunces', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .wordmark span { color: var(--brass); font-style: italic; font-weight: 500; }
+  nav.tags {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--sage);
+    display: flex;
+    gap: 22px;
+  }
+  nav.tags a:hover { color: var(--rust); }
+
+  /* Hero */
+  .hero {
+    padding: 64px 6vw 56px;
+    max-width: 780px;
+  }
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 18px;
+    display: block;
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(2.2rem, 4.8vw, 3.4rem);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin-bottom: 22px;
+  }
+  .hero h1 em { font-style: italic; color: var(--brass); }
+  .hero p {
+    font-size: 1.05rem;
+    color: #4A5260;
+    max-width: 58ch;
+  }
+
+  /* Shelves */
+  .shelf {
+    padding: 44px 6vw;
+    border-top: 1px solid var(--line);
+  }
+  .shelf-label {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 30px;
+  }
+  .shelf-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--brass);
+    border: 1px solid var(--brass);
+    padding: 3px 9px;
+    border-radius: 2px;
+    letter-spacing: 0.04em;
+  }
+  .shelf-label h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 1.5rem;
+  }
+  .shelf-desc {
+    color: #6B7280;
+    font-size: 0.92rem;
+    max-width: 56ch;
+    margin-bottom: 30px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 24px;
+  }
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 22px;
+    position: relative;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px -14px rgba(27,36,48,0.25);
+  }
+  .card .ticket {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--sage);
+    letter-spacing: 0.05em;
+    margin-bottom: 10px;
+  }
+  .card h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 1.12rem;
+    margin-bottom: 8px;
+  }
+  .card p {
+    font-size: 0.88rem;
+    color: #5A6270;
+    margin-bottom: 16px;
+  }
+  .card .pick-link {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--rust);
+    letter-spacing: 0.03em;
+    border-bottom: 1px solid var(--rust);
+    padding-bottom: 2px;
+  }
+
+  /* About */
+  .about {
+    padding: 56px 6vw;
+    border-top: 1px solid var(--line);
+    background: #F2EEE5;
+    display: flex;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+  .about .col { flex: 1; min-width: 260px; }
+  .about h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 1.4rem;
+    margin-bottom: 14px;
+  }
+  .about p { color: #4A5260; font-size: 0.94rem; max-width: 52ch; }
+
+  footer {
+    padding: 30px 6vw 40px;
+    border-top: 1px solid var(--line);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--sage);
+    letter-spacing: 0.02em;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wordmark">The <span>Findery</span></div>
+  <nav class="tags">
+    <a href="#home">Home &amp; Kitchen</a>
+    <a href="#read">Reading</a>
+    <a href="#wellbeing">Wellbeing</a>
+    <a href="#everyday">Everyday Carry</a>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <span class="eyebrow">Curated goods, no fluff</span>
+  <h1>Things worth <em>owning</em>, chosen &mdash; not sponsored.</h1>
+  <p>A running shelf of products I actually use or would recommend to a friend without hedging. Updated regularly across home, reading, wellbeing, and the small everyday things that make a difference.</p>
+</section>
+
+<section class="shelf" id="home">
+  <div class="shelf-label">
+    <span class="shelf-tag">Shelf 01</span>
+    <h2>Home &amp; Kitchen</h2>
+  </div>
+  <p class="shelf-desc">The stuff that quietly upgrades a routine without asking for attention.</p>
+  <div class="grid">
+    <div class="card">
+      <div class="ticket">NO. 014 &mdash; DAILY USE</div>
+      <h3>Ceramic pour-over dripper</h3>
+      <p>Slows the morning down on purpose. Holds heat better than the plastic version I had for years.</p>
+      <a class="pick-link" href="#">View pick &rarr;</a>
+    </div>
+    <div class="card">
+      <div class="ticket">NO. 022 &mdash; TESTED 6 MO.</div>
+      <h3>Weighted throw blanket</h3>
+      <p>The one piece of "self-care" marketing that actually delivered. Good for reading nights.</p>
+      <a class="pick-link" href="#">View pick &rarr;</a>
+    </div>
+    <div class="card">
+      <div class="ticket">NO. 031 &mdash; SMALL SPACE</div>
+      <h3>Stackable glass storage set</h3>
+      <p>Replaced four mismatched sets. Actually stacks the way the photos promise.</p>
+      <a class="pick-link" href="#">View pick &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<section class="shelf" id="read">
+  <div class="shelf-label">
+    <span class="shelf-tag">Shelf 02</span>
+    <h2>Reading</h2>
+  </div>
+  <p class="shelf-desc">Books and tools for people who read as a way of thinking, not just unwinding.</p>
+  <div class="grid">
+    <div class="card">
+      <div class="ticket">NO. 007 &mdash; ESSENTIAL</div>
+      <h3>Clip-on reading light</h3>
+      <p>Warm, not blue-white. Doesn't wake up whoever's next to you.</p>
+      <a class="pick-link" href="#">View pick &rarr;</a>
+    </div>
+    <div class="card">
+      <div class="ticket">NO. 009 &mdash; GIFTABLE</div>
+      <h3>Leather journal, lay-flat binding</h3>
+      <p>For the strategy people. Lays flat at any page, which matters more than it sounds.</p>
+      <a class="pick-link" href="#">View pick &rarr;</a>
+    </div>
+    <div class="card">
+      <div class="ticket">NO. 018 &mdash; SLOW BURN</div>
+      <h3>Annotated classics box set</h3>
+      <p>Footnotes without condescension. Good for revisiting the stoics and older philosophy.</p>
+      <a class="pick-link" href="#">View pick &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<section class="shelf" id="wellbeing">
+  <div class="shelf-label">
+    <span class="shelf-tag">Shelf 03</span>
+    <h2>Wellbeing</h2>
+  </div>
+  <p class="shelf-desc">Low-effort, high-return additions to a routine that's already mostly working.</p>
+  <div class="grid">
+    <div class="card">
+      <div class="ticket">NO. 041 &mdash; MORNING</div>
+      <h3>Insulated tumbler, 20oz</h3>
+      <p>Keeps coffee hot for a full workday. No condensation ring left behind either.</p>
+      <a class="pick-link" href="#">View pick &rarr;</a>
+    </div>
+    <div class="card">
+      <div class="ticket">NO. 047 &mdash; DESK SETUP</div>
+      <h3>Compact desk plant, low-light tolerant</h3>
+      <p>Survives an office that never sees direct sun. Low maintenance, high payoff.</p>
+      <a class="pick-link" href="#">View pick &rarr;</a>
+    </div>
+    <div class="card">
+      <div class="ticket">NO. 052 &mdash; TRAVEL</div>
+      <h3>Noise-isolating earbuds</h3>
+      <p>Good enough isolation for open offices and flights, without the premium price tag.</p>
+      <a class="pick-link" href="#">View pick &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<section class="about">
+  <div class="col">
+    <h2>What this is</h2>
+    <p>The Findery is a running list of things I've actually bought, used, and would recommend without a script. No listicles padded to hit a word count — just the shelf I'd show a friend if they asked what to buy.</p>
+  </div>
+  <div class="col">
+    <h2>Disclosure</h2>
+    <p>Some links on this page are affiliate links. If you buy through one, I may earn a small commission at no extra cost to you. I only recommend things I'd genuinely suggest anyway.</p>
+  </div>
+</section>
+
+<footer>
+  <span>&copy; 2026 The Findery</span>
+  <span>Updated regularly &mdash; new shelf every few weeks</span>
+</footer>
+
+</body>
+</html>
